@@ -1,0 +1,65 @@
+{
+  "policy": "synthetic-offline-release",
+  "name": "合成离线发布策略·三刻度顺序舍入复核",
+  "revision": "v1",
+  "case": "独立小样本验证边界和对照结果：W=8，阈值右闭 T=100，三种定点刻度 1/2/4，序列含重复签章与顺序对照。",
+  "width": 8,
+  "domain": {
+    "lo": "0",
+    "hi": "255",
+    "lo_inclusive": true,
+    "hi_inclusive": true
+  },
+  "safe_interval": {
+    "lo": "0",
+    "hi": "100",
+    "lo_inclusive": true,
+    "hi_inclusive": true
+  },
+  "same_tick_override": "last",
+  "sources": [
+    {
+      "id": "alpha",
+      "name": "甲签章源·整字刻度(q=1,w=8)",
+      "tick": "1",
+      "rounding": "half_up",
+      "offset": "0",
+      "width": 8
+    },
+    {
+      "id": "beta",
+      "name": "乙签章源·二分量刻度(q=2,w=7)",
+      "tick": "2",
+      "rounding": "half_up",
+      "offset": "0",
+      "width": 7
+    },
+    {
+      "id": "gamma",
+      "name": "丙签章源·四分量刻度(q=4,w=6)",
+      "tick": "4",
+      "rounding": "half_up",
+      "offset": "0",
+      "width": 6
+    }
+  ],
+  "sequences": [
+    ["alpha"],
+    ["beta"],
+    ["gamma"],
+    ["alpha", "beta"],
+    ["beta", "alpha"],
+    ["alpha", "gamma"],
+    ["gamma", "alpha"],
+    ["beta", "gamma"],
+    ["gamma", "beta"],
+    ["alpha", "beta", "gamma"],
+    ["gamma", "beta", "alpha"],
+    ["alpha", "gamma", "beta"],
+    ["beta", "gamma", "alpha"],
+    ["alpha", "alpha"],
+    ["beta", "beta"],
+    ["gamma", "gamma"],
+    ["gamma", "gamma", "beta"]
+  ]
+}
